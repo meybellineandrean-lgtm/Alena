@@ -155,7 +155,7 @@
             Detalles únicos que guardan <span class="italic text-[#D4738B]">momentos mágicos</span>
           </h2>
           <p class="text-sm sm:text-base text-[#6E5F6B] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Elige tus flores, ramos temáticos, cuadros navideños, llaveros o lapiceros personalizados. Selecciona colores, cantidades y dedicatorias, y envíanos tu solicitud directo a WhatsApp para cotizar o agendar tu fecha.
+            Elige desde 1 sola flor o ramos completos, temas especiales, cuadros navideños, llaveros o lapiceros. Combina varios colores, agrega dedicatorias y envía tu solicitud directo a WhatsApp.
           </p>
           <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
             <a href="#catalogo" class="px-6 py-3 rounded-full btn-pastel-primary text-sm shadow-sm">
@@ -184,7 +184,7 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <h3 class="font-serif-brand text-3xl font-bold text-[#4A3F48]">Nuestro Catálogo</h3>
-        <p class="text-xs sm:text-sm text-[#7E6F7B]">Toca cualquier diseño para elegir cantidad de flores, colores y detalles</p>
+        <p class="text-xs sm:text-sm text-[#7E6F7B]">Toca cualquier diseño para elegir 1 flor o varias, combinar colores y agregar detalles</p>
       </div>
 
       <div class="relative w-full md:w-80">
@@ -244,46 +244,58 @@
             <p id="modalDesc" class="text-xs text-[#7E6F7B] mt-1 leading-relaxed"></p>
           </div>
 
+          <!-- Cantidad de flores / piezas (incluye 1 flor) -->
           <div>
             <label class="block text-xs font-bold text-[#5E4F5B] mb-1.5">
-              Cantidad de flores o piezas en el arreglo
+              Cantidad de flores o piezas en el diseño
             </label>
             <div class="flex flex-wrap gap-1.5 mb-2" id="qtyPresets"></div>
             <input
               type="text"
               id="customQtyInput"
-              placeholder="Ej. Ramo de 12 flores, par, 1 unidad..."
+              placeholder="Ej. 1 flor, 3 flores, 12 flores, par..."
               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EBD4DC] text-xs focus:outline-none focus:border-[#E58C9E]"
             />
           </div>
 
+          <!-- Selección múltiple de colores para combinar -->
           <div>
-            <label class="block text-xs font-bold text-[#5E4F5B] mb-1.5">
-              Elige los colores (puedes combinar varios)
-            </label>
-            <div class="flex flex-wrap gap-2 mb-2" id="colorSwatches"></div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold text-[#5E4F5B]">
+                Colores para combinar (elige uno o varios)
+              </label>
+              <button
+                type="button"
+                onclick="clearColors()"
+                class="text-[11px] font-bold text-[#B86479] hover:underline"
+              >
+                Limpiar colores
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-2" id="colorSwatches"></div>
             <input
               type="text"
               id="customColorInput"
-              placeholder="Colores elegidos (ej. Rosa pastel y blanco)"
+              placeholder="Ej. Rosa pastel, lila suave y blanco"
               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EBD4DC] text-xs focus:outline-none focus:border-[#E58C9E]"
             />
           </div>
 
+          <!-- Detalles / Nombre / Temática -->
           <div>
             <label class="block text-xs font-bold text-[#5E4F5B] mb-1.5">
-              Personalización (nombre, dedicatoria, personaje o luz LED)
+              Detalles de combinación o personalización
             </label>
             <textarea
               id="customNoteInput"
               rows="2"
-              placeholder="Ej. Con el nombre 'Mariana', agregar luces LED o temática específica..."
+              placeholder="Ej. 1 flor con pétalos rosa y centro lila, nombre 'Valeria', luz LED..."
               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EBD4DC] text-xs focus:outline-none focus:border-[#E58C9E]"
             ></textarea>
           </div>
 
           <div class="flex items-center justify-between pt-1">
-            <span class="text-xs font-bold text-[#5E4F5B]">¿Cuántos pedidos iguales deseas?</span>
+            <span class="text-xs font-bold text-[#5E4F5B]">¿Cuántos iguales deseas?</span>
             <div class="flex items-center gap-3 bg-white border border-[#EBD4DC] rounded-full px-3 py-1">
               <button onclick="changeOrderUnits(-1)" class="text-sm font-bold text-[#B86479] px-1">-</button>
               <span id="orderUnitsDisplay" class="text-sm font-bold text-[#4A3F48]">1</span>
@@ -372,7 +384,7 @@
   <script>
     const WHATSAPP_NUMBER = "50379965146";
 
-    // Cuando subas tu sitio a internet (por ejemplo Netlify o GitHub Pages), pon aquí tu URL pública con diagonal al final:
+    // Pon aquí tu URL pública con diagonal al final cuando subas tu web a internet:
     // Ejemplo: const MANUAL_SITE_URL = "https://alena-artesanias.netlify.app/";
     const MANUAL_SITE_URL = "";
 
@@ -640,7 +652,7 @@
 
       const isBouquet = ["ramos", "tematicos", "coronas"].includes(selectedProduct.category);
       const presets = isBouquet
-        ? ["3 flores", "6 flores", "12 flores", "18 flores", "24 flores"]
+        ? ["1 flor", "3 flores", "6 flores", "12 flores", "18 flores", "24 flores"]
         : ["1 pieza", "Par (2 piezas)", "Set de 3", "Docena (12)"];
 
       document.getElementById("customQtyInput").value = presets[0];
@@ -654,20 +666,31 @@
         </button>
       `).join("");
 
-      document.getElementById("colorSwatches").innerHTML = PASTEL_COLORS.map(c => `
-        <button
-          type="button"
-          onclick="toggleColor('${c.name}')"
-          class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#EBD4DC] hover:border-[#D4738B] text-[11px] font-semibold text-[#5E4F5B] transition"
-        >
-          <span class="w-3 h-3 rounded-full border border-black/10" style="background:${c.hex}"></span>
-          <span>${c.name}</span>
-        </button>
-      `).join("");
+      renderColorSwatches();
 
       const modal = document.getElementById("customizerModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+    }
+
+    function renderColorSwatches() {
+      document.getElementById("colorSwatches").innerHTML = PASTEL_COLORS.map(c => {
+        const active = selectedColorList.includes(c.name);
+        return `
+          <button
+            type="button"
+            onclick="toggleColor('${c.name}')"
+            class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold transition ${
+              active
+                ? "bg-[#F7E3EA] border-[#D4738B] text-[#4A3F48] shadow-2xs"
+                : "bg-white border-[#EBD4DC] hover:border-[#D4738B] text-[#5E4F5B]"
+            }"
+          >
+            <span class="w-3 h-3 rounded-full border border-black/15" style="background:${c.hex}"></span>
+            <span>${c.name}</span>
+          </button>
+        `;
+      }).join("");
     }
 
     function closeCustomizer() {
@@ -683,6 +706,13 @@
         selectedColorList.push(colorName);
       }
       document.getElementById("customColorInput").value = selectedColorList.join(", ");
+      renderColorSwatches();
+    }
+
+    function clearColors() {
+      selectedColorList = [];
+      document.getElementById("customColorInput").value = "";
+      renderColorSwatches();
     }
 
     function changeOrderUnits(delta) {
@@ -693,7 +723,7 @@
     function addToCart() {
       if (!selectedProduct) return;
 
-      const qtyDetail = document.getElementById("customQtyInput").value.trim() || "Estándar";
+      const qtyDetail = document.getElementById("customQtyInput").value.trim() || "1 flor / pieza";
       const colors = document.getElementById("customColorInput").value.trim() || "Colores como en la foto";
       const note = document.getElementById("customNoteInput").value.trim();
 
@@ -747,7 +777,7 @@
               <h5 class="font-bold text-xs text-[#4A3F48] truncate">${item.units}x ${item.title}</h5>
               <button onclick="removeFromCart(${item.uid})" class="text-[11px] text-[#C4677E] font-bold hover:underline">Quitar</button>
             </div>
-            <p class="text-[11px] text-[#7E6F7B] mt-0.5">• Tamaño/Cant: <strong class="text-[#5E4F5B]">${item.qtyDetail}</strong></p>
+            <p class="text-[11px] text-[#7E6F7B] mt-0.5">• Cantidad/Formato: <strong class="text-[#5E4F5B]">${item.qtyDetail}</strong></p>
             <p class="text-[11px] text-[#7E6F7B]">• Colores: <strong class="text-[#5E4F5B]">${item.colors}</strong></p>
             ${item.note ? `<p class="text-[11px] text-[#9D81BA] mt-0.5">• Detalle: ${item.note}</p>` : ""}
           </div>
