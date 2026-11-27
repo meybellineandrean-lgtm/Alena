@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alena · La Magia de Transformar | Detalles Artesanales</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF9;
+      --pastel-pink: #FFD6E0;
+      --pastel-lilac: #E8DFF5;
+      --pastel-blue: #D6EFFF;
+      --pastel-mint: #DCF5EC;
+      --text-main: #4A3F48;
+      --text-soft: #7E6F7B;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(255, 214, 224, 0.45) 0%, transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(232, 223, 245, 0.5) 0%, transparent 34%),
+        radial-gradient(circle at 18% 72%, rgba(214, 239, 255, 0.45) 0%, transparent 36%),
+        radial-gradient(circle at 85% 85%, rgba(220, 245, 236, 0.45) 0%, transparent 34%);
+      background-attachment: fixed;
+    }
+
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .glass-pastel {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 140, 158, 0.22);
+    }
+
+    .card-pastel {
+      background: #FFFFFF;
+      border: 1.5px solid #F7E8EC;
+      border-radius: 1.75rem;
+      box-shadow: 0 10px 30px -12px rgba(180, 140, 155, 0.16);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-pastel:hover {
+      transform: translateY(-4px);
+      border-color: #F4B8C6;
+      box-shadow: 0 18px 36px -14px rgba(229, 140, 158, 0.28);
+    }
+
+    .pill-active {
+      background: linear-gradient(135deg, #F6B8C8 0%, #D9C4EC 100%);
+      color: #3E323B;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -4px rgba(217, 196, 236, 0.65);
+    }
+
+    .btn-pastel-primary {
+      background: linear-gradient(135deg, #F5B0C2 0%, #D7BEEB 100%);
+      color: #3D313A;
+      font-weight: 700;
+      transition: all 0.22s ease;
+    }
+
+    .btn-pastel-primary:hover {
+      filter: brightness(0.97);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(229, 140, 158, 0.55);
+    }
+
+    .btn-whatsapp-pastel {
+      background: linear-gradient(135deg, #B8ECD4 0%, #98DEC0 100%);
+      color: #214E3B;
+      font-weight: 700;
+      transition: all 0.22s ease;
+    }
+
+    .btn-whatsapp-pastel:hover {
+      filter: brightness(0.97);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(152, 222, 192, 0.65);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <input type="file" id="bulkFolderInput" multiple accept="image/*" class="hidden" />
+  <input type="file" id="singlePhotoInput" accept="image/*" class="hidden" />
+
+  <!-- Navegación Superior -->
+  <header class="sticky top-0 z-40 glass-pastel">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-14 h-14 rounded-2xl bg-white border-2 border-[#FFD6E0] shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+          <img id="navLogoImg" alt="Logo Alena" class="w-full h-full object-contain p-0.5" />
+        </div>
+        <div>
+          <h1 class="font-serif-brand italic text-2xl sm:text-3xl font-bold tracking-tight text-[#4A3F48] leading-none">
+            Alena
+          </h1>
+          <p class="text-[11px] sm:text-xs font-semibold text-[#9D81BA] tracking-wider uppercase mt-0.5">
+            La Magia de Transformar
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          onclick="document.getElementById('bulkFolderInput').click()"
+          class="px-3.5 py-2 rounded-full bg-[#E8DFF5]/70 hover:bg-[#E8DFF5] text-[#5B4870] text-xs font-bold border border-[#D7C6EE] transition flex items-center gap-1.5"
+        >
+          <span>Cargar Fotos</span>
+        </button>
+
+        <button
+          onclick="toggleCart(true)"
+          class="relative px-4 py-2.5 rounded-full btn-pastel-primary text-xs sm:text-sm flex items-center gap-2 shadow-sm"
+        >
+          <span>Mi Pedido</span>
+          <span
+            id="cartBadge"
+            class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-white text-[#C4677E] text-xs font-bold flex items-center justify-center shadow-xs"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Portada Pastel -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-8 pb-6">
+    <div class="rounded-[2.25rem] bg-gradient-to-br from-[#FFF0F4] via-[#F7F2FC] to-[#EEF8FF] border border-[#F5DCE3] p-6 sm:p-10 shadow-sm relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 border border-[#FFD6E0] text-xs font-bold text-[#B86479] shadow-2xs">
+            Hecho a mano con limpiapipas · 100% Personalizado
+          </span>
+          <h2 class="font-serif-brand text-4xl sm:text-5xl lg:text-6xl font-bold text-[#4A3F48] leading-[1.08]">
+            Detalles únicos que guardan <span class="italic text-[#D4738B]">momentos mágicos</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#6E5F6B] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Elige tus flores, ramos temáticos, cuadros navideños, llaveros o lapiceros personalizados. Selecciona colores, cantidades y dedicatorias, y envíanos tu solicitud directo a WhatsApp para cotizar o agendar tu fecha.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href="#catalogo" class="px-6 py-3 rounded-full btn-pastel-primary text-sm shadow-sm">
+              Explorar Catálogo
+            </a>
+            <button
+              onclick="sendDirectQuote()"
+              class="px-6 py-3 rounded-full bg-white hover:bg-[#FFF5F8] text-[#6A5666] border border-[#ECC8D2] text-sm font-bold transition flex items-center gap-2"
+            >
+              <span>Cotizar Idea Personalizada</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-sm bg-white/90 rounded-[2rem] p-4 border-2 border-white shadow-md">
+            <img id="heroLogoImg" alt="Alena La Magia de Transformar" class="w-full h-56 sm:h-64 object-contain rounded-2xl" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buscador y Filtros por Categoría -->
+  <section id="catalogo" class="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-4 pb-6 space-y-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h3 class="font-serif-brand text-3xl font-bold text-[#4A3F48]">Nuestro Catálogo</h3>
+        <p class="text-xs sm:text-sm text-[#7E6F7B]">Toca cualquier diseño para elegir cantidad de flores, colores y detalles</p>
+      </div>
+
+      <div class="relative w-full md:w-80">
+        <input
+          type="text"
+          id="searchInput"
+          oninput="renderProducts()"
+          placeholder="Buscar lirios, navidad, llaveros, cuadros..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#EED6DD] text-sm text-[#4A3F48] placeholder-[#A896A4] focus:outline-none focus:border-[#E58C9E]"
+        />
+        <span class="absolute left-3.5 top-2.5 text-sm">Buscar</span>
+      </div>
+    </div>
+
+    <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
+  </section>
+
+  <!-- Cuadrícula de Productos -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 pb-16 flex-1">
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="bg-white/80 border-t border-[#F3DFE5] py-8 px-4 text-center space-y-2">
+    <p class="font-serif-brand italic text-2xl font-bold text-[#4A3F48]">Alena · La Magia de Transformar</p>
+    <p class="text-xs text-[#7E6F7B]">Artesanías en limpiapipas hechas a mano bajo pedido · El Salvador</p>
+    <p class="text-xs font-bold text-[#B86479]">WhatsApp Pedidos y Cotizaciones: +503 7996 5146</p>
+  </footer>
+
+  <!-- Modal Personalizador de Producto -->
+  <div id="customizerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#4A3F48]/40 backdrop-blur-xs">
+    <div class="bg-[#FFFDF9] border-2 border-[#F7DCE3] rounded-[2rem] max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button
+        onclick="closeCustomizer()"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#FFF0F4] hover:bg-[#FFD6E0] text-[#7E6F7B] font-bold flex items-center justify-center transition"
+      >
+        X
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div class="space-y-3">
+          <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-[#FFF5F8] border border-[#F3DCE3] relative">
+            <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+          </div>
+          <button
+            onclick="triggerSinglePhotoReplace()"
+            class="w-full py-2 rounded-xl bg-[#F4EFFB] hover:bg-[#E8DFF5] text-[#6B5485] text-xs font-bold transition"
+          >
+            Cambiar foto de muestra
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-[#FFD6E0]/60 text-[#9E4E63] text-[11px] font-bold"></span>
+            <h4 id="modalTitle" class="font-serif-brand text-3xl font-bold text-[#4A3F48] mt-1"></h4>
+            <p id="modalDesc" class="text-xs text-[#7E6F7B] mt-1 leading-relaxed"></p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#5E4F5B] mb-1.5">
+              Cantidad de flores o piezas en el arreglo
+            </label>
+            <div class="flex flex-wrap gap-1.5 mb-2" id="qtyPresets"></div>
+            <input
+              type="text"
+              id="customQtyInput"
+              placeholder="Ej. Ramo de 12 flores, par, 1 unidad..."
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EBD4DC] text-xs focus:outline-none focus:border-[#E58C9E]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#5E4F5B] mb-1.5">
+              Elige los colores (puedes combinar varios)
+            </label>
+            <div class="flex flex-wrap gap-2 mb-2" id="colorSwatches"></div>
+            <input
+              type="text"
+              id="customColorInput"
+              placeholder="Colores elegidos (ej. Rosa pastel y blanco)"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EBD4DC] text-xs focus:outline-none focus:border-[#E58C9E]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#5E4F5B] mb-1.5">
+              Personalización (nombre, dedicatoria, personaje o luz LED)
+            </label>
+            <textarea
+              id="customNoteInput"
+              rows="2"
+              placeholder="Ej. Con el nombre 'Mariana', agregar luces LED o temática específica..."
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EBD4DC] text-xs focus:outline-none focus:border-[#E58C9E]"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-bold text-[#5E4F5B]">¿Cuántos pedidos iguales deseas?</span>
+            <div class="flex items-center gap-3 bg-white border border-[#EBD4DC] rounded-full px-3 py-1">
+              <button onclick="changeOrderUnits(-1)" class="text-sm font-bold text-[#B86479] px-1">-</button>
+              <span id="orderUnitsDisplay" class="text-sm font-bold text-[#4A3F48]">1</span>
+              <button onclick="changeOrderUnits(1)" class="text-sm font-bold text-[#B86479] px-1">+</button>
+            </div>
+          </div>
+
+          <button
+            onclick="addToCart()"
+            class="w-full py-3.5 rounded-full btn-pastel-primary text-sm shadow-md mt-2"
+          >
+            Agregar a Mi Pedido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cajón Lateral del Carrito y Registro -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-[#4A3F48]/40 backdrop-blur-xs">
+    <div class="bg-[#FFFDF9] w-full max-w-md h-full flex flex-col border-l-2 border-[#F7DCE3] shadow-2xl">
+      <div class="p-5 border-b border-[#F3DFE5] flex items-center justify-between bg-[#FFF6F9]">
+        <div>
+          <h4 class="font-serif-brand text-2xl font-bold text-[#4A3F48]">Tu Pedido Personalizado</h4>
+          <p class="text-xs text-[#7E6F7B]">Completa tus datos para enviar a WhatsApp</p>
+        </div>
+        <button
+          onclick="toggleCart(false)"
+          class="w-9 h-9 rounded-full bg-white text-[#7E6F7B] font-bold flex items-center justify-center border border-[#F0D6DE]"
+        >
+          X
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 bg-[#FAF6FD] border-t border-[#EAE0F5] space-y-3">
+        <p class="text-xs font-bold text-[#5B4870] uppercase tracking-wider">Datos para tu entrega o cotización</p>
+
+        <div>
+          <input
+            type="text"
+            id="clientName"
+            placeholder="Tu nombre completo *"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DFD2EE] text-xs focus:outline-none focus:border-[#B86479]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-[#7E6F7B] mb-1">¿Para qué fecha lo necesitas? *</label>
+          <input
+            type="date"
+            id="deliveryDate"
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DFD2EE] text-xs text-[#4A3F48] focus:outline-none focus:border-[#B86479]"
+          />
+        </div>
+
+        <div>
+          <textarea
+            id="clientAddress"
+            rows="2"
+            placeholder="Dirección exacta de entrega o punto de referencia *"
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DFD2EE] text-xs focus:outline-none focus:border-[#B86479]"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button
+            onclick="submitToWhatsApp('cotizar')"
+            class="py-3 px-3 rounded-2xl bg-white hover:bg-[#FFF0F4] text-[#9E4E63] border-2 border-[#F4B8C6] text-xs font-bold transition flex items-center justify-center gap-1.5"
+          >
+            <span>Cotizar Precio</span>
+          </button>
+
+          <button
+            onclick="submitToWhatsApp('pedido')"
+            class="py-3 px-3 rounded-2xl btn-whatsapp-pastel text-xs flex items-center justify-center gap-1.5 shadow-sm"
+          >
+            <span>Confirmar Pedido</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "50379965146";
+
+    // Cuando subas tu sitio a internet (por ejemplo Netlify o GitHub Pages), pon aquí tu URL pública con diagonal al final:
+    // Ejemplo: const MANUAL_SITE_URL = "https://alena-artesanias.netlify.app/";
+    const MANUAL_SITE_URL = "";
+
+    const PUBLIC_SITE_URL = MANUAL_SITE_URL || (
+      window.location.protocol.startsWith("http")
+        ? window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1)
+        : ""
+    );
+
+    const CATEGORIES = [
+      { id: "todos", label: "Todo el Catálogo" },
+      { id: "ramos", label: "Ramos y Flores" },
+      { id: "tematicos", label: "Ramos Temáticos y Cajas" },
+      { id: "navidad", label: "Colección Navidad" },
+      { id: "cuadros", label: "Cuadros Personalizados" },
+      { id: "llaveros", label: "Llaveros y Figuras" },
+      { id: "lapiceros", label: "Lapiceros" },
+      { id: "hogar", label: "Pelo y Cortinas" },
+      { id: "coronas", label: "Coronas y Difuntos" }
+    ];
+
+    const PASTEL_COLORS = [
+      { name: "Rosa Pastel", hex: "#FFB5C8" },
+      { name: "Fucsia", hex: "#F26A9B" },
+      { name: "Lila Suave", hex: "#C9B1E8" },
+      { name: "Celeste", hex: "#9AD5F5" },
+      { name: "Azul Rey", hex: "#5C8CE6" },
+      { name: "Amarillo Girasol", hex: "#FFE07D" },
+      { name: "Blanco Perla", hex: "#FFFFFF" },
+      { name: "Rojo Vino", hex: "#D65A6D" },
+      { name: "Verde Navidad", hex: "#82C9A5" }
+    ];
+
+    const PRODUCTS = [
+      { id: 1, title: "Ramo Dulce Primavera", category: "ramos", baseKey: "foto1", desc: "Tulipanes y lirios en tonos rosa pastel con florecitas blancas y lazo satinado." },
+      { id: 2, title: "Ramo Lirios Rosados", category: "ramos", baseKey: "foto14", desc: "Lirios detallados con borde blanco, mariposa decorativa y cinta dorada." },
+      { id: 3, title: "Ramo Girasol & Margaritas", category: "ramos", baseKey: "foto5", desc: "Girasol central rodeado de margaritas en tonos rosa pastel y lila." },
+      { id: 4, title: "Ramo de Girasoles", category: "ramos", baseKey: "foto21", desc: "Ramo abundante de girasoles amarillos con envoltura lila pastel." },
+      { id: 5, title: "Girasol en Maceta con Luz", category: "ramos", baseKey: "foto9", desc: "Girasol artesanal en macetita decorada con mini flores y luces LED." },
+      { id: 6, title: "Lirio Individual con Capullo", category: "ramos", baseKey: "foto24", desc: "Detalle individual de flor abierta con capullo y hojas verdes." },
+
+      { id: 7, title: "Ramo Hello Kitty", category: "tematicos", baseKey: "foto31", desc: "Ternura total con caritas de Hello Kitty, lirios fucsia y perlas." },
+      { id: 8, title: "Ramo Perritos Tiernos", category: "tematicos", baseKey: "foto32", desc: "Ramo estilo Snoopy/Pochacco con florecitas blancas y lazo rosa." },
+      { id: 9, title: "Ramo Cinnamoroll Celeste", category: "tematicos", baseKey: "foto33", desc: "Diseño en tonos celeste nube y rosa pastel con tulipanes y lirio." },
+      { id: 10, title: "Ramo Hot Wheels Celeste", category: "tematicos", baseKey: "foto11", desc: "Tulipanes y lirios azules personalizados con carritos Hot Wheels." },
+      { id: 11, title: "Ramo Hot Wheels Azul Rey", category: "tematicos", baseKey: "foto20", desc: "Arreglo en tonos azul profundo y negro con carritos coleccionables." },
+      { id: 12, title: "Caja Regalo Hot Wheels", category: "tematicos", baseKey: "foto8", desc: "Caja personalizada con carritos, dulces y detalles hechos a mano." },
+      { id: 13, title: "Ramo Spiderman & Autos", category: "tematicos", baseKey: "foto10", desc: "Tulipanes temáticos de Spiderman combinados con lirios azules." },
+      { id: 14, title: "Ramo Spiderman Vino", category: "tematicos", baseKey: "foto39", desc: "Ramo elegante en tonos rojo vino y negro con lirios a juego." },
+
+      { id: 15, title: "Cuadro Navideño Árbol Verde", category: "navidad", baseKey: "foto34", desc: "Marco con arbolito de limpiapipas iluminado, bastones y foto personalizada." },
+      { id: 16, title: "Cuadro Navideño Rosa Kitty", category: "navidad", baseKey: "foto38", desc: "Arbolito navideño rosa con perlas, foto y temática Hello Kitty." },
+      { id: 17, title: "Diademas Navideñas", category: "navidad", baseKey: "foto22", desc: "Diademas festivas hechas a mano con renos, arbolitos, moños y brillos." },
+      { id: 18, title: "Chonguitos Navideños", category: "navidad", baseKey: "foto27", desc: "Pares de chonguitos y moñitos navideños personalizados para niñas." },
+
+      { id: 19, title: "Cuadro Tulipanes con Luz LED", category: "cuadros", baseKey: "foto35", desc: "Cuadro luminoso con tulipanes, fotos y dedicatoria especial." },
+      { id: 20, title: "Cuadro Floral Cumpleaños", category: "cuadros", baseKey: "foto36", desc: "Lirio rosa, tulipanes y margaritas con letrero dorado personalizado." },
+      { id: 21, title: "Cuadro Lavanda & Foto", category: "cuadros", baseKey: "foto37", desc: "Arreglo floral en tonos lila y morado con fotografía central." },
+      { id: 22, title: "Placa de Madera Pingüino", category: "cuadros", baseKey: "foto23", desc: "Adorno artesanal sobre base de madera con figura tierna." },
+
+      { id: 23, title: "Llavero Panda con Nombre", category: "llaveros", baseKey: "foto18", desc: "Osito panda con trenza y cuentas con el nombre que elijas." },
+      { id: 24, title: "Llavero Kuromi Personalizado", category: "llaveros", baseKey: "foto19", desc: "Personaje Kuromi con dije de nombre en cuentas." },
+      { id: 25, title: "Llavero Muñequita con Nombre", category: "llaveros", baseKey: "foto29", desc: "Carita personalizada con cabello de colores y nombre en letras." },
+      { id: 26, title: "Llavero Cerezas & Perlas", category: "llaveros", baseKey: "foto13", desc: "Cerezas rojas esponjosas con pulsera de perlas blancas." },
+      { id: 27, title: "Llavero Girasol", category: "llaveros", baseKey: "foto25", desc: "Mini girasol tejido en limpiapipas con hojitas verdes." },
+      { id: 28, title: "Llavero Inicial Personalizada", category: "llaveros", baseKey: "foto12", desc: "Letra inicial en tu color favorito con acabado brillante." },
+      { id: 29, title: "Llavero Corazón Tejido", category: "llaveros", baseKey: "foto7", desc: "Dije circular en tonos lila con corazón central." },
+      { id: 30, title: "Llavero Bob Esponja", category: "llaveros", baseKey: "foto15", desc: "Figura artesanal de personaje hecha completamente a mano." },
+      { id: 31, title: "Figura Ranita Tierna", category: "llaveros", baseKey: "foto28", desc: "Adorno o llavero de ranita verde con detalles bordados." },
+      { id: 32, title: "Pollito Artesanal", category: "llaveros", baseKey: "foto30", desc: "Mini figura decorativa de pollito amarillo." },
+
+      { id: 33, title: "Lapiceros con Nombre y Figura", category: "lapiceros", baseKey: "foto16", desc: "Forrados en limpiapipas con mariposa, luna o corazón y tu nombre." },
+      { id: 34, title: "Lapiceros Corazón Pareja", category: "lapiceros", baseKey: "foto17", desc: "Lapiceros personalizados con corazones y nombres." },
+
+      { id: 35, title: "Ganchos para Cortinas Florales", category: "hogar", baseKey: "foto26", desc: "Sujetadores de cortina con flores grandes y centro de cristal." },
+      { id: 36, title: "Voladitos y Ganchos para el Pelo", category: "hogar", baseKey: "foto27", desc: "Accesorios para el cabello con corazones, flores y pedrería." },
+      { id: 37, title: "Alas Decorativas de Ángel", category: "hogar", baseKey: "foto3", desc: "Alas artesanales en blanco y rosa para sesiones de fotos o disfraces." },
+
+      { id: 38, title: "Corona Blanca Memorial", category: "coronas", baseKey: "foto2", desc: "Corona circular de flores blancas con centro amarillo y hojas verdes." },
+      { id: 39, title: "Corona Corazón Azul y Blanco", category: "coronas", baseKey: "foto4", desc: "Corona en forma de corazón para conmemoraciones y fechas especiales." },
+      { id: 40, title: "Corona Circular Floral", category: "coronas", baseKey: "foto6", desc: "Corona decorativa de flores azules y blancas con lazo satinado." }
+    ];
+
+    const CANDIDATE_PATHS = (baseKey) => [
+      `${baseKey}.jpg`,
+      `${baseKey}.jpeg`,
+      `${baseKey}.JPG`,
+      `${baseKey}.JPEG`,
+      `${baseKey}`,
+      `imagenes/${baseKey}.jpg`,
+      `imagenes/${baseKey}.jpeg`,
+      `imagenes/${baseKey}.JPG`,
+      `imagenes/${baseKey}.JPEG`,
+      `imagenes/${baseKey}`
+    ];
+
+    function sanitizeCartItems(rawCart) {
+      if (!Array.isArray(rawCart)) return [];
+      return rawCart.map(item => {
+        const matchedProduct = PRODUCTS.find(p => p.title === item.title);
+        const safeBaseKey = item.baseKey || (matchedProduct ? matchedProduct.baseKey : "foto1");
+        return {
+          ...item,
+          baseKey: safeBaseKey
+        };
+      });
+    }
+
+    let activeCategory = "todos";
+    let selectedProduct = null;
+    let selectedColorList = [];
+    let orderUnits = 1;
+    let cart = sanitizeCartItems(JSON.parse(localStorage.getItem("alena_pastel_cart") || "[]"));
+    let uploadedImagesMap = {};
+    let resolvedFileNamesMap = {};
+    let replacingProductId = null;
+
+    function resolveImageSrc(baseKey) {
+      const safeKey = baseKey || "foto1";
+      if (uploadedImagesMap[safeKey]) return uploadedImagesMap[safeKey];
+      return CANDIDATE_PATHS(safeKey)[0];
+    }
+
+    function handleImgFallback(imgEl, baseKey, candidatesJson) {
+      const candidates = JSON.parse(candidatesJson);
+      const nextIdx = Number(imgEl.dataset.tryIdx || "0") + 1;
+      if (nextIdx < candidates.length) {
+        imgEl.dataset.tryIdx = String(nextIdx);
+        imgEl.src = candidates[nextIdx];
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="%23FFF0F4"/><text x="50%" y="47%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="18" fill="%23B86479">Alena Artesanías</text><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="13" fill="%238E7A89">${baseKey}</text></svg>`;
+      }
+    }
+
+    function setupLogoImages() {
+      const candidates = CANDIDATE_PATHS("logo");
+      ["navLogoImg", "heroLogoImg"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (uploadedImagesMap["logo"]) {
+          el.src = uploadedImagesMap["logo"];
+          return;
+        }
+        el.dataset.tryIdx = "0";
+        el.src = candidates[0];
+        el.onerror = () => handleImgFallback(el, "logo", JSON.stringify(candidates));
+      });
+    }
+
+    function init() {
+      saveCart();
+      setupLogoImages();
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("deliveryDate").min = today;
+    }
+
+    function renderCategories() {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat.id === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat.id}')"
+            class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap border transition ${
+              isActive
+                ? "pill-active"
+                : "bg-white/90 text-[#6E5F6B] border-[#F0D6DE] hover:bg-[#FFF0F4]"
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCategory(id) {
+      activeCategory = id;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("productsGrid");
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = activeCategory === "todos" || p.category === activeCategory;
+        const matchesQuery =
+          !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-14 bg-white/80 rounded-3xl border border-[#F3DCE3]">
+            <p class="font-serif-brand text-2xl font-bold text-[#4A3F48]">No encontramos ese diseño</p>
+            <p class="text-xs text-[#7E6F7B] mt-1">Pero en Alena lo creamos desde cero para ti. ¡Escríbenos tu idea!</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const catObj = CATEGORIES.find(c => c.id === p.category);
+        const isUploaded = Boolean(uploadedImagesMap[p.baseKey]);
+        const candidates = CANDIDATE_PATHS(p.baseKey);
+        const initialSrc = isUploaded ? uploadedImagesMap[p.baseKey] : candidates[0];
+
+        return `
+          <div class="card-pastel overflow-hidden flex flex-col group">
+            <div class="aspect-[4/5] bg-[#FFF5F8] relative overflow-hidden">
+              <img
+                src="${initialSrc}"
+                alt="${p.title}"
+                data-try-idx="0"
+                onload="if (!this.currentSrc.startsWith('blob:') && !this.currentSrc.startsWith('data:')) { resolvedFileNamesMap['${p.baseKey}'] = this.currentSrc.split('/').pop(); }"
+                ${isUploaded ? "" : `onerror="handleImgFallback(this, '${p.baseKey}', '${JSON.stringify(candidates)}')"`}
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-bold text-[#8E5365] shadow-2xs">
+                ${catObj ? catObj.label : ""}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h4 class="font-serif-brand text-2xl font-bold text-[#4A3F48] leading-snug">${p.title}</h4>
+                <p class="text-xs text-[#7E6F7B] mt-1 line-clamp-2 leading-relaxed">${p.desc}</p>
+              </div>
+
+              <button
+                onclick="openCustomizer(${p.id})"
+                class="w-full py-2.5 px-4 rounded-full btn-pastel-primary text-xs flex items-center justify-center gap-1.5"
+              >
+                <span>Personalizar y Pedir</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCustomizer(productId) {
+      selectedProduct = PRODUCTS.find(p => p.id === productId);
+      if (!selectedProduct) return;
+
+      selectedColorList = [];
+      orderUnits = 1;
+
+      const catObj = CATEGORIES.find(c => c.id === selectedProduct.category);
+      document.getElementById("modalCategory").textContent = catObj ? catObj.label : "";
+      document.getElementById("modalTitle").textContent = selectedProduct.title;
+      document.getElementById("modalDesc").textContent = selectedProduct.desc;
+      document.getElementById("modalImg").src = resolveImageSrc(selectedProduct.baseKey);
+      document.getElementById("orderUnitsDisplay").textContent = "1";
+      document.getElementById("customColorInput").value = "";
+      document.getElementById("customNoteInput").value = "";
+
+      const isBouquet = ["ramos", "tematicos", "coronas"].includes(selectedProduct.category);
+      const presets = isBouquet
+        ? ["3 flores", "6 flores", "12 flores", "18 flores", "24 flores"]
+        : ["1 pieza", "Par (2 piezas)", "Set de 3", "Docena (12)"];
+
+      document.getElementById("customQtyInput").value = presets[0];
+      document.getElementById("qtyPresets").innerHTML = presets.map(preset => `
+        <button
+          type="button"
+          onclick="document.getElementById('customQtyInput').value='${preset}'"
+          class="px-2.5 py-1 rounded-full bg-[#FFF0F4] hover:bg-[#FFD6E0] text-[#7D4958] text-[11px] font-bold transition"
+        >
+          ${preset}
+        </button>
+      `).join("");
+
+      document.getElementById("colorSwatches").innerHTML = PASTEL_COLORS.map(c => `
+        <button
+          type="button"
+          onclick="toggleColor('${c.name}')"
+          class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#EBD4DC] hover:border-[#D4738B] text-[11px] font-semibold text-[#5E4F5B] transition"
+        >
+          <span class="w-3 h-3 rounded-full border border-black/10" style="background:${c.hex}"></span>
+          <span>${c.name}</span>
+        </button>
+      `).join("");
+
+      const modal = document.getElementById("customizerModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCustomizer() {
+      const modal = document.getElementById("customizerModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function toggleColor(colorName) {
+      if (selectedColorList.includes(colorName)) {
+        selectedColorList = selectedColorList.filter(c => c !== colorName);
+      } else {
+        selectedColorList.push(colorName);
+      }
+      document.getElementById("customColorInput").value = selectedColorList.join(", ");
+    }
+
+    function changeOrderUnits(delta) {
+      orderUnits = Math.max(1, orderUnits + delta);
+      document.getElementById("orderUnitsDisplay").textContent = orderUnits;
+    }
+
+    function addToCart() {
+      if (!selectedProduct) return;
+
+      const qtyDetail = document.getElementById("customQtyInput").value.trim() || "Estándar";
+      const colors = document.getElementById("customColorInput").value.trim() || "Colores como en la foto";
+      const note = document.getElementById("customNoteInput").value.trim();
+
+      cart.push({
+        uid: Date.now(),
+        title: selectedProduct.title,
+        baseKey: selectedProduct.baseKey,
+        img: resolveImageSrc(selectedProduct.baseKey),
+        qtyDetail,
+        colors,
+        note,
+        units: orderUnits
+      });
+
+      saveCart();
+      updateCartUI();
+      closeCustomizer();
+      toggleCart(true);
+    }
+
+    function removeFromCart(uid) {
+      cart = cart.filter(item => item.uid !== uid);
+      saveCart();
+      updateCartUI();
+    }
+
+    function saveCart() {
+      localStorage.setItem("alena_pastel_cart", JSON.stringify(cart));
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.units, 0);
+      document.getElementById("cartBadge").textContent = totalItems;
+
+      const container = document.getElementById("cartItemsContainer");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-2">
+            <p class="font-serif-brand text-xl font-bold text-[#4A3F48]">Tu canasta está vacía</p>
+            <p class="text-xs text-[#7E6F7B]">Selecciona cualquier producto del catálogo para personalizarlo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border border-[#F3DCE3] flex gap-3 items-start shadow-2xs">
+          <img src="${item.img}" alt="${item.title}" class="w-16 h-20 rounded-xl object-cover bg-[#FFF5F8] shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h5 class="font-bold text-xs text-[#4A3F48] truncate">${item.units}x ${item.title}</h5>
+              <button onclick="removeFromCart(${item.uid})" class="text-[11px] text-[#C4677E] font-bold hover:underline">Quitar</button>
+            </div>
+            <p class="text-[11px] text-[#7E6F7B] mt-0.5">• Tamaño/Cant: <strong class="text-[#5E4F5B]">${item.qtyDetail}</strong></p>
+            <p class="text-[11px] text-[#7E6F7B]">• Colores: <strong class="text-[#5E4F5B]">${item.colors}</strong></p>
+            ${item.note ? `<p class="text-[11px] text-[#9D81BA] mt-0.5">• Detalle: ${item.note}</p>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        drawer.classList.remove("hidden");
+        drawer.classList.add("flex");
+      } else {
+        drawer.classList.add("hidden");
+        drawer.classList.remove("flex");
+      }
+    }
+
+    function getPhotoReferenceForMessage(item) {
+      const matched = PRODUCTS.find(p => p.title === item.title);
+      const baseKey = item.baseKey || (matched ? matched.baseKey : "foto1");
+      const fileName = resolvedFileNamesMap[baseKey] || `${baseKey}.jpg`;
+
+      if (PUBLIC_SITE_URL && PUBLIC_SITE_URL.startsWith("http")) {
+        return `Link de la foto: ${PUBLIC_SITE_URL}${fileName}`;
+      }
+      return `Foto de referencia: ${fileName}`;
+    }
+
+    function submitToWhatsApp(type) {
+      if (cart.length === 0) {
+        alert("Agrega primero al menos un producto a tu pedido.");
+        return;
+      }
+
+      const name = document.getElementById("clientName").value.trim();
+      const date = document.getElementById("deliveryDate").value;
+      const address = document.getElementById("clientAddress").value.trim();
+
+      if (!name || !date || !address) {
+        alert("Por favor completa tu nombre completo, fecha de entrega y dirección.");
+        return;
+      }
+
+      const headerLine =
+        type === "pedido"
+          ? `Hola *Alena*, *${name}* solicitó un pedido para el día *${date}*.`
+          : `Hola *Alena*, *${name}* solicita *cotizar precio* para el día *${date}*.`;
+
+      const itemsLines = cart.map((item, idx) => {
+        let block = `${idx + 1}. *${item.units}x ${item.title}* (${item.qtyDetail})\n   - Colores: ${item.colors}`;
+        if (item.note) block += `\n   - Personalización: ${item.note}`;
+        block += `\n   - ${getPhotoReferenceForMessage(item)}`;
+        return block;
+      }).join("\n\n");
+
+      const fullMessage =
+        `${headerLine}\n\n` +
+        `*Dirección:* ${address}\n\n` +
+        `*Detalle solicitado:*\n${itemsLines}\n\n` +
+        `Enviado desde la web de *Alena · La Magia de Transformar*`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMessage)}`;
+      window.open(url, "_blank");
+    }
+
+    function sendDirectQuote() {
+      const msg = "Hola *Alena*, me gustaría cotizar un diseño personalizado hecho en limpiapipas.";
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    document.getElementById("bulkFolderInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      files.forEach(file => {
+        const cleanBase = file.name.replace(/\.[^/.]+$/, "").toLowerCase();
+        uploadedImagesMap[cleanBase] = URL.createObjectURL(file);
+        resolvedFileNamesMap[cleanBase] = file.name;
+      });
+
+      setupLogoImages();
+      renderProducts();
+      alert(`¡Listo! Se vincularon ${files.length} imágenes.`);
+    });
+
+    function triggerSinglePhotoReplace() {
+      if (!selectedProduct) return;
+      replacingProductId = selectedProduct.id;
+      document.getElementById("singlePhotoInput").click();
+    }
+
+    document.getElementById("singlePhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !replacingProductId) return;
+
+      const prod = PRODUCTS.find(p => p.id === replacingProductId);
+      if (prod) {
+        const url = URL.createObjectURL(file);
+        uploadedImagesMap[prod.baseKey] = url;
+        resolvedFileNamesMap[prod.baseKey] = file.name;
+        document.getElementById("modalImg").src = url;
+        renderProducts();
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
